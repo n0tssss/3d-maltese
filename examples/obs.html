@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>透明直播画布 · Maltese 3D</title>
+  <style>
+    body {
+      margin: 0;
+      background: transparent;
+    }
+    #stage {
+      height: 100vh;
+    }
+  </style>
+  <div id="stage"></div>
+  <script src="../dist/maltese3d.js"></script>
+  <script>
+    const params = new URLSearchParams(location.search)
+    const world = Maltese3D.createWorld('#stage', { transparent: true, autonomous: params.has('auto') })
+    const actor = params.get('pet') || 'both'
+    const pets = (actor === 'both' ? ['gold', 'white'] : [actor]).map((id) => world.add(id))
+    const focus = pets.at(-1)
+    document.addEventListener('keydown', async (e) => {
+      if (e.repeat) return
+      if (e.key === '1') focus.act('welcome')
+      if (e.key === '2') focus.act('heart')
+      if (e.key === '3') focus.act('thanks')
+      if (e.key === '4' && pets.length > 1) world.play('celebrate')
+      if (e.key === '5') focus.act('clap')
+      if (e.key === 'Escape') world.stop()
+      if (e.code === 'KeyM') {
+        try {
+          await world.microphone(focus)
+        } catch (err) {
+          console.warn('麦克风未能开启', err)
+        }
+      }
+    })
+    addEventListener('pagehide', () => world.dispose())
+  </script>
+</html>

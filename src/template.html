@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no"
+    />
+    <meta name="theme-color" content="#754026" />
+    <title>线条小狗3D版 · Maltese 3D · 非官方同人作品</title>
+    <meta name="description" content="以 Moonlab Studio 的线条小狗 Maltese 为原型的非官方 3D 互动作品，免费体验小白和小金毛的表情、动作与换装。" />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        overflow: hidden;
+        background: #432419;
+        color: #522e20;
+        font:
+          14px/1.4 'Microsoft YaHei',
+          system-ui,
+          sans-serif;
+        user-select: none;
+        -webkit-user-select: none;
+      }
+      canvas {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        touch-action: none;
+        cursor: grab;
+        outline: 0;
+      }
+      button,
+      input {
+        font: inherit;
+        color: inherit;
+      }
+      button {
+        padding: 0;
+        border: 0;
+        border-radius: 12px;
+        background: transparent;
+        cursor: pointer;
+        transition:
+          background 0.18s,
+          transform 0.2s;
+        display: flex;
+        gap: 6px;
+        align-items: center;
+        justify-content: center;
+      }
+      button:hover {
+        background: #f4dfbf;
+      }
+      button:active {
+        transform: scale(0.94);
+      }
+      button:focus-visible {
+        outline: 2px solid #c15e31;
+        outline-offset: 2px;
+      }
+      svg {
+        width: 21px;
+        height: 21px;
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      .face-icon {
+        width: 46px;
+        aspect-ratio: 152 / 106;
+        background-image: url('data:image/webp;base64,FACE_ATLAS');
+        background-position-y: var(--white);
+        border-radius: 10px;
+      }
+      [data-kind='gold'] .face-icon {
+        background-position-y: var(--gold);
+      }
+      small {
+        display: block;
+        color: #86634d;
+        font-size: 12px;
+        line-height: 1.63;
+        margin-top: 9px;
+      }
+      #notice,
+      #caption {
+        position: fixed;
+        pointer-events: none;
+        bottom: 7%;
+        left: 50%;
+        transform: translateX(-50%);
+        max-width: min(80%, 650px);
+        padding: 8px 18px;
+        border-radius: 17px;
+        background: #3c1e11ab;
+        color: #fff7e4;
+        line-height: 1.6;
+        text-align: center;
+      }
+      #notice:empty,
+      #caption:empty {
+        display: none;
+      }
+      #notice {
+        top: 12%;
+        bottom: auto;
+      }
+      /* HOME CSS */
+    </style>
+  </head>
+  <body>
+    <canvas
+      aria-label="壁炉旁的小白和小金毛。拖动小狗可以互动，点击礼物播放故事。按 E 打开角色控制面板。"
+    ></canvas>
+    <!-- HOME -->
+    <button id="endStory">结束播放 ×</button>
+    <output id="notice" role="status"></output>
+    <div id="caption"></div>
+    <div id="workspace">
+      <header id="targets" aria-label="选择小狗">
+        <button data-pet="0" aria-controls="studio">
+          <span>小金毛<small>表情 · 动作 · 叫声 · 换装</small></span>
+        </button>
+        <button data-pet="1" aria-controls="studio">
+          <span>小白<small>表情 · 动作 · 叫声 · 换装</small></span>
+        </button>
+        <button data-both aria-controls="studio">
+          <span>两只一起<small>互动 · 聊天 · 剧场</small></span>
+        </button>
+        <button id="close" title="收起面板 (E)" aria-label="收起面板" hidden>
+          <svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6" /></svg>
+        </button>
+      </header>
+      <aside id="studio" aria-label="角色控制" hidden>
+        <nav aria-label="选择玩法">
+          <button data-tab="faces">表情</button>
+          <button data-tab="moves">动作</button>
+          <button data-tab="sounds">叫声</button>
+          <button data-tab="wardrobe">换装</button>
+          <button data-tab="pairs">互动</button>
+          <button data-tab="chats">聊天</button>
+          <button data-tab="stories">剧场</button>
+        </nav>
+        <div id="hint">
+          <span></span>
+          <button id="undress" hidden>恢复原样</button>
+          <button id="lead" hidden></button>
+          <button id="enableVoice" hidden>开启声音</button>
+        </div>
+        <div id="library">
+          <section id="faces" class="grid" aria-label="表情"></section>
+          <section id="moves" class="grid" aria-label="动作" hidden></section>
+          <section id="sounds" aria-label="叫声" hidden><div id="barks" class="grid"></div></section>
+          <section id="wardrobe" aria-label="换装" hidden>
+            <h3 id="clothesLabel">衣服</h3>
+            <div id="outfits" role="group" aria-labelledby="clothesLabel"></div>
+            <h3 id="accessoryLabel">头饰</h3>
+            <div id="accessories" role="group" aria-labelledby="accessoryLabel"></div>
+          </section>
+          <section id="pairs" class="grid" aria-label="双狗互动" hidden></section>
+          <section id="chats" class="list" aria-label="双狗聊天" hidden>
+            <button id="chatPlay" data-chat="0">小白先问，小金毛回答</button>
+            <button data-chat="1">小金毛撒娇，小白回应</button>
+          </section>
+          <section id="stories" class="list" aria-label="小剧场" hidden>
+            <button id="storyLink" data-act="playtime">轮到我啦</button>
+            <button id="play" data-act="demo">壁炉旁的礼物</button>
+            <button data-act="gold">小金毛贴贴</button>
+            <button data-act="white">小白贴贴</button>
+            <button data-act="party">过生日</button>
+          </section>
+          <section id="settings" hidden aria-label="设置">
+            <label
+              >小狗叫声<input type="range" id="voiceLevel" min="0" max="100" value="100" /><output
+                for="voiceLevel"
+                >100%</output
+              ></label
+            >
+            <label
+              >动作音效<input type="range" id="effectLevel" min="0" max="100" value="100" /><output
+                for="effectLevel"
+                >100%</output
+              ></label
+            >
+            <label>显示碰撞体<input id="volumes" type="checkbox" /></label>
+            <label id="includeClips"
+              >导出时包含全部 100 个动画片段<input id="fullClips" type="checkbox"
+            /></label>
+            <button id="save"></button>
+          </section>
+        </div>
+        <footer>
+          <button id="stop" disabled>
+            <svg viewBox="0 0 24 24">
+              <rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor" /></svg
+            >停止
+          </button>
+          <div class="tools">
+            <button id="focus" title="拉近角色 / 回到全景" aria-label="拉近角色">
+              <svg viewBox="0 0 24 24">
+                <circle cx="10.5" cy="10.5" r="7" />
+                <path d="m16 16 5 5M7 11h7M10.5 7.5v7" />
+              </svg></button
+            ><button id="reset" title="恢复初始场景 (R)" aria-label="恢复初始场景">
+              <svg viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 1 7M3 4v6h6" /></svg>
+            </button>
+            <button id="options" aria-controls="settings" aria-label="设置" title="音量、碰撞体与模型导出">
+              <svg viewBox="0 0 24 24">
+                <path d="M3 6h3m6 0h9M3 18h9m6 0h3M3 12h11m6 0h1" />
+                <circle cx="9" cy="6" r="2.5" />
+                <circle cx="17" cy="12" r="2.5" />
+                <circle cx="15" cy="18" r="2.5" /></svg
+              >设置
+            </button>
+          </div>
+        </footer>
+      </aside>
+    </div>
+    <script>
+      /* BUNDLE */
+    </script>
+  </body>
+</html>

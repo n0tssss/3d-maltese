@@ -1,0 +1,66 @@
+{
+  "name": "maltese-and-goldie",
+  "version": "3.9.3",
+  "description": "线条小狗 Maltese 非官方 3D 同人项目，含网页组件、Three.js SDK、动作库和 GLB 模型。",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/n0tssss/3d-maltese.git"
+  },
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "import": "./dist/sdk.mjs"
+    },
+    "./core": {
+      "types": "./types/core.d.ts",
+      "import": "./dist/puppies.mjs"
+    },
+    "./web": "./dist/maltese3d.js",
+    "./models/*": "./models/*"
+  },
+  "types": "./types/index.d.ts",
+  "files": [
+    "dist",
+    "models",
+    "types",
+    "examples",
+    "motions",
+    "src",
+    "docs",
+    "tests",
+    "AGENTS.md",
+    "CONTRIBUTING.md",
+    "NOTICE.md",
+    "index.html",
+    "build.mjs",
+    "score.cjs",
+    "render.cjs",
+    "models.cjs",
+    "icons.cjs",
+    "sounds.mjs",
+    "THREE-LICENSE.txt",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "node build.mjs",
+    "sounds": "node sounds.mjs",
+    "icons": "node icons.cjs",
+    "models": "node models.cjs",
+    "test:motions": "node tests/motions.mjs",
+    "test": "tsc --noEmit --strict --target es2022 --module nodenext tests/types.ts && node tests/motions.mjs && node tests/sounds.mjs && node tests/actors.mjs && node tests/interaction.cjs && node tests/browser.cjs",
+    "render": "node render.cjs",
+    "render:playtime": "node render.cjs --playtime"
+  },
+  "dependencies": {
+    "@types/three": "^0.180.0",
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.27.2",
+    "playwright-core": "1.66.0",
+    "typescript": "^5.9.3"
+  }
+}

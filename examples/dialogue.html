@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>双狗对话示例</title>
+  <style>
+    body {
+      text-align: center;
+      font: 16px system-ui;
+      background: #fff2dd;
+      color: #533123;
+    }
+    #stage {
+      height: 60vh;
+    }
+    p {
+      min-height: 30px;
+    }
+    button,
+    select {
+      font: inherit;
+      padding: 10px 16px;
+      border: 1px solid #c6b59d;
+      background: white;
+      border-radius: 12px;
+      margin: 4px;
+    }
+    button {
+      cursor: pointer;
+    }
+  </style>
+  <div id="stage"></div>
+  <p id="caption"></p>
+  <select id="line" aria-label="小金毛的叫声"></select><button id="run">
+    一起来玩</button
+  ><button id="stop">停止</button>
+  <script src="../dist/maltese3d.js"></script>
+  <script>
+    const world = Maltese3D.createWorld('#stage', {
+      onCaption: (text) => (document.getElementById('caption').textContent = text),
+    })
+    const gold = world.add('gold'),
+      white = world.add('white')
+    const calls=document.getElementById('line')
+    for(const [id,spec] of Object.entries(Maltese3D.barks))calls.add(new Option(spec.label,id))
+    let run = 0
+    document.getElementById('stop').onclick = () => {
+      run++
+      world.stop()
+    }
+    document.getElementById('run').onclick = async () => {
+      const id = ++run
+      world.stop()
+      white.setExpression('sparkle')
+      await Promise.all([white.act('wave'), white.bark('ask')])
+      if (run !== id) return
+      gold.setExpression('happy')
+      await Promise.all([gold.act('bow'), gold.bark(document.getElementById('line').value)])
+      if (run !== id) return
+      await white.highFive(gold)
+    }
+  </script>
+</html>

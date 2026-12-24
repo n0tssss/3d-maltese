@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>网页挂件 · Maltese 3D</title>
+  <style>
+    body {
+      background: #faf2df;
+      color: #4c392b;
+      text-align: center;
+      font: 16px/1.7 system-ui;
+      margin: 12vh auto;
+      width: min(90vw, 720px);
+    }
+    maltese-pet {
+      height: min(55vh, 440px);
+    }
+    button {
+      font: inherit;
+      padding: 8px 18px;
+      border: 0;
+      border-radius: 12px;
+      color: white;
+      background: #166b5a;
+      cursor: pointer;
+    }
+  </style>
+  <h2>摸摸小白和小金毛</h2>
+  <maltese-pet character="both" interactive autonomous transparent></maltese-pet>
+  <button id="wave">挥爪</button>
+  <button id="hug">抱一抱</button>
+  <button id="toy">玩摇摇鸭</button>
+  <script src="../dist/maltese3d.js"></script>
+  <script>
+    const world = document.querySelector('maltese-pet').world
+    const [gold, white] = world.pets
+    document.querySelector('#wave').onclick = () => white.act('wave')
+    document.querySelector('#hug').onclick = () => white.hug(gold)
+    document.querySelector('#toy').onclick = () => white.interact('request', gold)
+  </script>
+</html>

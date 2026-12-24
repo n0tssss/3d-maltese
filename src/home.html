@@ -1,0 +1,87 @@
+<div class="site">
+  <div class="brand">
+    <svg viewBox="0 0 46 42" aria-hidden="true">
+      <path d="M8 19C-2 12 8 2 15 9Q23 6 31 9C39 2 49 12 38 20C44 38 32 39 23 39S2 38 8 19" fill="#fff9ec" />
+      <g fill="#472d23" stroke="none">
+        <circle cx="16" cy="23" r="1.9" />
+        <circle cx="30" cy="23" r="1.9" />
+        <ellipse cx="23" cy="23" rx="2.4" ry="1.85" />
+      </g>
+      <path d="M23 23v4m-6 0q3 3 6 0 3 3 6 0" />
+    </svg>
+    <div>线条小狗3D版<small>MALTESE 3D · 非官方</small></div>
+  </div>
+  <div class="places" role="group" aria-label="切换场景">
+    <button data-scene="bedroom">
+      <svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v9H3zM9 20v-6h6v6" /></svg>暖暖卧室
+    </button>
+    <button data-scene="park">
+      <svg viewBox="0 0 24 24">
+        <circle cx="12" cy="10" r="8" />
+        <path d="M6 22l6-12 6 12M12 2v8l7-4M5 6l7 4 8 2M4 12l8-2M5 22h14" /></svg
+      >游乐园
+    </button>
+    <button data-scene="coast">
+      <svg viewBox="0 0 24 24">
+        <path
+          d="M3 17q2 2 4 0t4 0 4 0 4 0M3 21q2 2 4 0t4 0 4 0 4 0M5 13h14a7 7 0 0 0-14 0ZM12 2v1M3 5l1 1m16 0 1-1"
+        /></svg
+      >晴空海岸
+    </button>
+  </div>
+  <div class="links">
+    <button id="sound" title="声音" aria-pressed="true" aria-label="声音">
+      <svg viewBox="0 0 24 24">
+        <path d="M11 4.8 5.9 9H3v6h2.9l5.1 4.2z" />
+        <path id="soundIcon" d="M15 8q4 4 0 8M18 5q7 7 0 14" />
+      </svg>
+    </button>
+    <button id="aboutButton" aria-label="开源信息、来源声明与模型下载" title="开源信息、来源声明与模型下载">
+      <svg viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 11v5m0-9v.35" /></svg
+      >开源<span>信息</span>
+    </button>
+    <button
+      id="auto"
+      role="switch"
+      aria-checked="true"
+      aria-label="随机动作"
+      title="鼠标离开网页并收起面板后，偶尔自由活动"
+    >
+      <span>随机<span class="extra">动作</span></span
+      ><i aria-hidden="true"></i>
+    </button>
+  </div>
+  <div id="speech" hidden aria-hidden="true"></div>
+</div>
+<dialog id="about">
+  <article>
+    <form method="dialog"><button aria-label="关闭">×</button></form>
+    <h2>线条小狗3D版</h2>
+    <section class="opensource" aria-label="角色来源与免责声明">
+      <strong>非官方同人作品</strong><em>免费体验</em>
+      <p>
+        小白（马尔济斯）和小金毛来自
+        <a href="https://linktr.ee/moonlab_studio" target="_blank" rel="noopener noreferrer">Moonlab Studio</a>
+        创作的「线条小狗 Maltese」。感谢原作者带来这两只小狗。
+      </p>
+      <p>本项目由爱好者独立制作，与原作者及权利方无隶属、合作或代言关系。</p>
+      <small>自有代码 · MIT。代码许可不涵盖角色形象、模型与美术。请在分享或商用前另行确认相关授权。</small>
+      <a class="notice-link" href="NOTICE.md">来源、免责声明与权利反馈 ↗</a>
+    </section>
+    <p>
+      摸摸耳朵和爪子，拖动背景转动镜头。选一只小狗换装、做动作或听叫声，选「两只一起」看互动和故事。收起面板并移出鼠标后，两只小狗会偶尔自由活动。
+    </p>
+    <div>
+      <a href="https://github.com/n0tssss/3d-maltese" target="_blank" rel="noopener noreferrer">GitHub 仓库 ↗</a>
+      <a href="https://github.com/n0tssss/3d-maltese/issues" target="_blank" rel="noopener noreferrer">问题反馈 ↗</a>
+    </div>
+    <div><a href="AGENTS.md">开发指南 ↗</a><a href="LICENSE" download>代码许可 ↓</a></div>
+    <div>
+      <a href="models/white.glb" download>小白 GLB ↓</a><a href="models/gold.glb" download>小金毛 GLB ↓</a>
+    </div>
+    <div><a href="dist/maltese3d.js" download>网页 SDK ↓</a><a href="README.md">使用文档 ↗</a></div>
+    <small>E 打开或收起面板，Esc 停止或返回，R 复位，H 隐藏界面。</small>
+  </article>
+</dialog>

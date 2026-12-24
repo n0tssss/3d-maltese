@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "name": "一起打招呼",
+  "duration": 3,
+  "loop": false,
+  "keyframes": [
+    { "time": 0, "expression": "smile", "rightArm": 0, "headTilt": 0, "leftEar": 0, "blush": 0 },
+    { "time": 0.5, "expression": "happy", "rightArm": 91, "headTilt": -12, "leftEar": 18, "blush": 72 },
+    { "time": 1, "rightArm": 56, "headTilt": -9, "leftEar": -14 },
+    { "time": 1.45, "expression": "laugh", "rightArm": 94, "headTilt": 9, "leftEar": 15, "event": "hello", "sound": "hello" },
+    { "time": 1.9, "rightArm": 47, "headTilt": 10, "leftEar": -8 },
+    { "time": 2.35, "expression": "wink", "rightArm": 84, "headTilt": 7, "leftEar": 8 },
+    { "time": 3, "rightArm": 0, "expression": "smile", "headTilt": 0, "leftEar": 0, "blush": 0 }
+  ]
+}
